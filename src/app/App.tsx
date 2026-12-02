@@ -16,7 +16,6 @@ import {
   SealCheckIcon,
   WifiSlashIcon,
 } from '../components/icons';
-import { Blossom } from '../components/motifs';
 import { Ribbon } from '../components/Ribbon';
 import { Roll } from '../components/Roll';
 import { display } from '../data/display-copy';
@@ -94,9 +93,13 @@ export default function App() {
       <header className="app-header">
         <div className="header-bar">
           <Link className="brand" to="/" aria-label="松櫻祭 首頁">
-            <span className="brand-emblem" aria-hidden="true">
-              <Blossom />
-            </span>
+            <img
+              className="brand-emblem"
+              src={`${import.meta.env.BASE_URL}icons/icon-192.png`}
+              alt=""
+              width={40}
+              height={40}
+            />
             <span className="display brand-word" aria-hidden="true">
               {poster.wordmark}
             </span>

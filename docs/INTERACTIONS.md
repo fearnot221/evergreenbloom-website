@@ -87,7 +87,7 @@ petals pass in front of the wordmark only; meta, actions and ledger sit above bo
 | 404 [40 殘影] | `NotFoundPage.tsx`, `pages.css` | Three soft sakura echoes trail 「迷路了嗎」 and drift | Static echoes |
 | 活動期程 | `ProgramPage.tsx` | No time animation (removed at the user's request, 2026-10-17) | Same |
 | Page switches | `links.tsx` | Instant: no View Transition cross-fade and no title re-animation (removed 2026-10-17; the user found both jumpy) | Same |
-| Header | `ShellMotion.tsx`, `shell.css` | Bar takes paper and a hairline after 80px; hides while scrolling down; emblem turns 720° across the page. Nav links: a rose underline draws in from the left on hover and wipes out to the right; the current page keeps it | Bar always on; underline without transition |
+| Header | `ShellMotion.tsx`, `shell.css` | Bar takes paper and a hairline after 80px; hides while scrolling down; the logo does not turn (2026-12-02). Nav links: a rose underline draws in from the left on hover and wipes out to the right; the current page keeps it | Bar always on; underline without transition |
 | Menu | `App.tsx`, `shell.css` | Sakura curtain drops (clip-path); labels rise from masks clipped vertically only, so the hover nudge never cuts a label; the destination's first character drifts in as an outline | 150ms fade |
 | Buttons, links | `base.css` | Ink or rose wipes in from the left; label rolls; press 0.97; underline wipes out and back | Colour only |
 
