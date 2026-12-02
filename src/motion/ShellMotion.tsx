@@ -3,8 +3,7 @@ import { flowRibbon, gsap, inkFill, MOTION, ScrollTrigger, useGSAP } from './gsa
 
 /**
  * Shell motion, mounted once after first paint and re-run per route: the header gains
- * its rule after the first screen and hides while scrolling down; the emblem turns with
- * scroll; the footer ribbon flows while it is on screen. Pages themselves
+ * its rule after the first screen and hides while scrolling down; the footer ribbon flows while it is on screen. Pages themselves
  * switch without any transition. Reduced motion: never mounted.
  */
 export default function ShellMotion({ path }: { path: string }) {
@@ -25,11 +24,6 @@ export default function ShellMotion({ path }: { path: string }) {
               const menuOpen = document.querySelector('dialog.menu[open]');
               hide(self.direction === 1 && y > window.innerHeight * 0.6 && !menuOpen ? -110 : 0);
             },
-          });
-          gsap.to('.brand-emblem svg', {
-            rotation: 720,
-            ease: 'none',
-            scrollTrigger: { start: 0, end: () => ScrollTrigger.maxScroll(window), scrub: 0.8 },
           });
         }
 

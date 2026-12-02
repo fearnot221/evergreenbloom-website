@@ -60,17 +60,11 @@ main:focus {
   text-decoration: none;
 }
 
-/* The emblem turns with scroll (ShellMotion) and blooms a little on hover. */
+/* The festival logo blooms a little on hover. */
 .brand-emblem {
-  display: grid;
-  place-items: center;
   width: 2.5rem;
-  aspect-ratio: 1;
+  height: 2.5rem;
   transition: transform 520ms var(--ease-out);
-}
-
-.brand-emblem svg {
-  width: 100%;
 }
 
 @media (hover: hover) and (pointer: fine) {
