@@ -23,8 +23,8 @@ through the campus. Everything that moves travels with that wind, left to right.
 | Colour | Unchanged from v5: blush paper, sakura field, pine ink, one hot rose; light only (dark mode removed 2026-12-02). No gradients (the only `linear-gradient` is a one-colour highlighter band) | `tokens.css` |
 | Type | LXGW WenKai TC at poster scale, solid ink; phrases atomic (`Phrases.tsx`) | `components/`, `base.css` |
 | Images | No placeholders. Hero: a live canvas petal storm (`motion/PetalStorm.tsx`) inside a pine window, near petals in front of the blossom. 松 and 櫻: the glyphs are the pictures, filled with drawn textures (`public/art/cones.svg`, `petals.svg`, from `scripts/art/build-textures.mjs`). Campus: the real OpenStreetMap drawing | as listed |
-| Shape | Square corners everywhere; only petals and the 松櫻 emblem are round. Header is a full-width bar with a hairline; tab bar a square bottom bar with a rose rule on the current tab; buttons square, turning rose (or ink, for ghost buttons) on hover | `base.css`, `shell.css` |
-| Mark | Flat five-petal blossom (`Blossom` in `motifs.tsx`), no gradients | `motifs.tsx` |
+| Shape | Square corners everywhere; only petals and the round festival logo are round. Header is a full-width bar with a hairline; tab bar a square bottom bar with a rose rule on the current tab; buttons square, turning rose (or ink, for ghost buttons) on hover | `base.css`, `shell.css` |
+| Mark | The round 松櫻祭 festival logo (user-supplied, 2026-12-02) is the header emblem, favicon (`public/icons/icon-192.png`, circle-masked) and apple-touch icon (`apple-touch-icon.png`). Flat five-petal blossom (`Blossom` in `motifs.tsx`) stays a decorative motif | `App.tsx`, `public/icons/` |
 
 **Home:** hero (left: school line, wordmark at headline size, status lede, actions; right: a
 pine window where petals burst from the blossom; facts ledger beneath; the poster-scale
@@ -44,7 +44,7 @@ highlighted cautions. Phone spacing between
 inner-page sections is 4rem (9rem from 900px). The page-head pill uses a 94% opaque glass
 so large titles do not smear behind it.
 
-**Unknowns.** Official logo, key visual and photography; palette approval.
+**Unknowns.** Key visual and photography; palette approval.
 
 ## Design direction
 
