@@ -1,5 +1,4 @@
 import { Link, useSearchParams } from 'react-router-dom';
-import { Ink } from '../components/Ink';
 import { ArrowUpRightIcon } from '../components/icons';
 import { Page, useDocumentTitle } from '../components/page';
 import { gameHref } from '../data/deployment';
@@ -54,15 +53,15 @@ export default function PlayPage() {
       <p className="note">集章 App 獨立提供安裝與遊戲；官網不需要安裝，也不儲存集章紀錄。</p>
 
       <section aria-labelledby="how-title">
-        <h2 className="display section-title" id="how-title" data-ink>
-          <Ink text={display.sections.howStamp} />
+        <h2 className="display section-title" id="how-title">
+          {display.sections.howStamp}
         </h2>
         {/* 印章: the three ways to collect, each pressed on as a seal. */}
         <ol className="seal-methods">
           {methods.map((method) => (
             <li key={method.id}>
               <span className="display seal" aria-hidden="true">
-                {display.flows.seals[method.id]}
+                {display.seals[method.id]}
               </span>
               <h3>{{ qr: '掃碼集章', quiz: '問答集章', photo: '拍照集章' }[method.id]}</h3>
               <p>{method.text}</p>
@@ -79,8 +78,8 @@ export default function PlayPage() {
       </section>
 
       <section aria-labelledby="signin-title">
-        <h2 className="display section-title" id="signin-title" data-ink>
-          <Ink text={display.sections.signIn} />
+        <h2 className="display section-title" id="signin-title">
+          {display.sections.signIn}
         </h2>
         <p>登入只在 App 裡進行，官網不需要也不提供登入。預計支援：</p>
         <dl className="rows info-rows">
@@ -95,8 +94,8 @@ export default function PlayPage() {
       </section>
 
       <section id="privacy" aria-labelledby="privacy-title">
-        <h2 className="display section-title" id="privacy-title" data-ink>
-          <Ink text={display.sections.privacy} />
+        <h2 className="display section-title" id="privacy-title">
+          {display.sections.privacy}
         </h2>
         <ul className="rows">
           <li>照片只用來確認你完成了集章任務，不會用於其他用途或公開。</li>

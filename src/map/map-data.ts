@@ -48,23 +48,7 @@ const lightPalette = {
   ambient: '#ffffff',
   sun: '#fff5f9',
 } as const;
-const darkPalette = {
-  clear: '#210c16',
-  campus: '#2d131f',
-  building: '#492a38',
-  edge: '#ba9ba6',
-  water: '#55263b',
-  green: '#0e2a1f',
-  sport: '#452030',
-  road: '#402832',
-  walk: '#aa8793',
-  marker: '#fea6c5',
-  seed: '#d97d9f',
-  label: '#fde8ef',
-  ambient: '#f4e3e8',
-  sun: '#fef1f5',
-} as const;
 export type MapPalette = { [K in keyof typeof lightPalette]: string };
 export function mapPalette(): MapPalette {
-  return matchMedia('(prefers-color-scheme: dark)').matches ? darkPalette : lightPalette;
+  return lightPalette;
 }

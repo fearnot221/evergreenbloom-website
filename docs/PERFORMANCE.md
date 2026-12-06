@@ -28,7 +28,10 @@ and README.md for deployment and legacy-worker boundaries.
 
 ## Baseline and status
 
-The 2026-09-29 greenfield note is historical. **Measured 2026-10-17, v6** (production
+The 2026-09-29 greenfield note is historical. **Re-measured 2026-12-02** after the
+restraint pass (SplitText and ScrambleText dropped): entry 118.9 + Home 3.6 + GSAP and
+ScrollTrigger 44.9 = **~167 kB** initial JavaScript, still over the 153.6 kB budget by
+~14 kB; Home CSS 1.6 kB, shared CSS 7.0 kB. **Measured 2026-10-17, v6** (production
 build, Vite gzip sizes in kB; a build estimate, not field data):
 
 | Home route, cold cache | Size | Budget |

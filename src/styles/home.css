@@ -1,13 +1,66 @@
-/* Home · v6 「櫻吹雪 · 一陣風」: hero (storm) · manifesto (螢光筆) · 松 (直書三層) ·
-   櫻 (圖案遮罩) · 即時導向 (翻牌) · 走進中央 (巨字滑過) · 合作夥伴 (上下裂開).
-   Asymmetric 12 columns on wide screens, one column on phones; nothing centred. */
+/* Home · v6 「櫻吹雪 · 一陣風」: hero (copy + storm window) · manifesto · 松與櫻 · 即時導向 ·
+   走進中央 · 合作夥伴. The storm is the page's one moving image; the rest stays still. */
 
-/* Hero: the petal storm is the image; the wordmark sits in it, near petals in front. -- */
+/* Hero: copy on the left, a pine window on the right where the petal storm lives.
+   The wordmark is set at headline size, not poster size. ------------------------- */
 .hero {
+  padding: calc(var(--header-h) + var(--space-7)) 0 var(--space-8);
+}
+
+.hero-grid {
+  display: grid;
+  gap: var(--space-7);
+}
+
+.hero-copy {
+  display: grid;
+  gap: var(--space-5);
+  align-content: center;
+}
+
+.hero-meta {
+  font-size: var(--step--1);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.hero-meta span {
+  margin-inline: 0.4em;
+  color: var(--line-strong);
+}
+
+.hero-title {
+  font-size: clamp(3.4rem, 2rem + 5vw, 6.5rem);
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+  color: var(--fg);
+}
+
+.hero-lede {
+  max-width: 26em;
+  font-size: var(--step-1);
+  line-height: 1.85;
+  color: var(--fg-soft);
+}
+
+.hero-copy .actions {
+  margin-top: var(--space-3);
+}
+
+.hero-window {
   position: relative;
-  min-height: 100svh;
-  padding: calc(var(--header-h) + var(--space-6)) 0 var(--space-6);
+  display: grid;
+  place-items: center;
+  min-height: 20rem;
   overflow: clip;
+  background: var(--pine);
+}
+
+.hero-blossom {
+  position: relative;
+  z-index: 1;
+  width: clamp(5rem, 3rem + 6vw, 8.5rem);
 }
 
 .storm,
@@ -23,80 +76,21 @@
   z-index: 0;
 }
 
+/* Near petals pass in front of the blossom. */
 .storm-front {
   z-index: 2;
 }
 
-.hero-grid {
-  /* No z-index here: its children stack against the two storm canvases. */
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: var(--space-4);
-  min-height: calc(100svh - var(--header-h) - var(--space-9));
-  align-content: space-between;
-}
-
-/* Text you read or press stays above every petal. */
-.hero-meta,
-.hero-vertical,
-.hero-copy,
 .hero-ledger {
-  position: relative;
-  z-index: 3;
-}
-
-.hero-meta {
-  grid-column: 1 / -1;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-1) var(--space-5);
-  font-weight: 700;
-}
-
-.hero-meta span + span {
-  color: var(--accent);
-}
-
-.hero-vertical {
-  display: none;
-}
-
-.hero-copy {
-  grid-column: 1 / -1;
-  display: grid;
-  gap: var(--space-6);
-  margin-top: var(--space-9);
-}
-
-.hero-title {
-  /* Between the canvases: far petals behind, near petals in front. */
-  position: relative;
-  z-index: 1;
-  grid-column: 1 / -1;
-  margin-top: var(--space-7);
-  font-size: clamp(6rem, 1rem + 25vw, 26rem);
-  line-height: 0.9;
-  letter-spacing: -0.01em;
-  color: var(--fg);
-}
-
-.hero-title .ink-outline {
-  -webkit-text-stroke-width: 2px;
-}
-
-.hero-ledger {
-  grid-column: 1 / -1;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin-top: var(--space-6);
   border-top: 1px solid var(--line-strong);
 }
 
 .hero-ledger div {
   display: grid;
   gap: var(--space-1);
-  padding: var(--space-3) var(--space-4) var(--space-3) 0;
+  padding: var(--space-4) var(--space-4) 0 0;
 }
 
 .hero-ledger dt {
@@ -105,40 +99,22 @@
 }
 
 .hero-ledger dd {
-  font-size: var(--step-1);
+  font-weight: 700;
 }
 
 @media (min-width: 900px) {
-  .hero-meta {
-    grid-column: 1 / 7;
-    grid-row: 1;
+  .hero-grid {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    column-gap: var(--space-9);
+    min-height: calc(100svh - var(--header-h) - var(--space-7) - var(--space-8));
   }
 
-  .hero-vertical {
-    display: block;
-    grid-column: 12;
-    grid-row: 1 / 3;
-    justify-self: end;
-    writing-mode: vertical-rl;
-    font-size: var(--step-1);
-    letter-spacing: 0.4em;
-    color: var(--accent);
-  }
-
-  .hero-copy {
-    grid-column: 8 / 12;
-    grid-row: 2;
-    align-self: center;
-    margin-top: 0;
-  }
-
-  .hero-title {
-    grid-row: 3;
-    margin-top: 0;
+  .hero-window {
+    min-height: 28rem;
   }
 
   .hero-ledger {
-    grid-row: 4;
+    grid-column: 1 / -1;
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
@@ -197,140 +173,74 @@
   }
 }
 
-/* 松 · 直書三層: a pine-cone-textured glyph, three vertical columns beside it. ------------ */
-.pine {
-  padding-block: var(--space-10);
-  overflow: clip;
+.creed {
+  padding-block: var(--space-9);
 }
 
-.pine-grid {
+.creed .wrap {
   display: grid;
   gap: var(--space-7);
 }
 
-.pine-glyph {
-  font-size: clamp(16rem, 6rem + 40vw, 44rem);
-  line-height: 0.85;
+.creed-grid {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.creed-item {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+  padding-top: var(--space-5);
+  border-top: 2px solid var(--fg);
+}
+
+/* The glyph is a window onto its texture: pine cones for 松, petals for 櫻. */
+.creed-glyph {
+  font-size: clamp(7rem, 4rem + 10vw, 12rem);
+  line-height: 1;
   color: transparent;
-  background: var(--pine) url("/art/cones.svg") 0 0 / 260px;
+}
+
+.creed-item.is-pine .creed-glyph {
+  background: var(--pine) url("/art/cones.svg") 0 0 / 200px;
   -webkit-background-clip: text;
   background-clip: text;
 }
 
-.pine-columns {
-  display: grid;
-  gap: var(--space-5);
+.creed-item.is-sakura .creed-glyph {
+  background: var(--sakura-deep) url("/art/petals.svg") 0 0 / 240px;
+  -webkit-background-clip: text;
+  background-clip: text;
 }
 
-.pine-col.is-words {
-  font-size: var(--step-3);
-  color: var(--pine-text);
-}
-
-.pine-col.is-title {
-  font-size: var(--step-3);
-}
-
-.pine-col.is-text {
-  max-width: var(--measure);
+.creed-words {
   font-size: var(--step-1);
-}
-
-@media (min-width: 900px) {
-  .pine-grid {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    align-items: center;
-  }
-
-  .pine-columns {
-    grid-auto-flow: column;
-    justify-content: end;
-    gap: var(--space-8);
-    height: 40rem;
-  }
-
-  /* Vertical text reads right to left: words first (rightmost), then title, then text. */
-  .pine-col.is-words {
-    order: 3;
-  }
-
-  .pine-col.is-title {
-    order: 2;
-  }
-
-  .pine-col.is-text {
-    order: 1;
-  }
-
-  .pine-col {
-    writing-mode: vertical-rl;
-  }
-
-  .pine-col.is-words {
-    font-size: var(--step-3);
-    letter-spacing: 0.2em;
-  }
-
-  .pine-col.is-text {
-    max-width: none;
-    max-height: 26em;
-    line-height: 2;
-  }
-}
-
-/* 櫻 · 圖案遮罩: the glyph is a window; petals flow through it. --------------------- */
-.sakura {
-  padding-block: var(--space-9) var(--space-10);
-  overflow: clip;
-}
-
-.sakura-grid {
-  display: grid;
-  gap: var(--space-6);
-}
-
-.sakura-copy {
-  display: grid;
-  gap: var(--space-5);
-  align-content: end;
-  max-width: 30rem;
-}
-
-.sakura-words {
-  font-size: var(--step-2);
   color: var(--accent);
 }
 
-.sakura-title {
+.creed-item.is-pine .creed-words {
+  color: var(--pine-text);
+}
+
+.creed-title {
   font-size: var(--step-3);
 }
 
-.sakura-glyph {
-  font-size: clamp(16rem, 6rem + 42vw, 46rem);
-  line-height: 0.85;
-  color: transparent;
-  background: var(--sakura) url("/art/petals.svg") 0 0 / 320px;
-  -webkit-background-clip: text;
-  background-clip: text;
+.creed-item > p:last-child {
+  max-width: var(--measure);
+  font-size: var(--step-1);
+  line-height: 1.9;
 }
 
 @media (min-width: 900px) {
-  .sakura-grid {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    align-items: end;
-  }
-
-  .sakura-glyph {
-    justify-self: end;
-    margin-top: calc(-1 * var(--space-9));
-  }
-
-  .sakura-copy {
-    padding-bottom: var(--space-8);
+  .creed-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-9);
   }
 }
 
-/* 即時導向 · 翻牌: a departure board in pine ink; statuses flip into place. --------- */
+/* 即時導向: a board in pine ink, one row per milestone. --------------------------- */
 .now {
   padding-block: var(--space-9);
 }
@@ -365,26 +275,16 @@
   padding: var(--space-5);
   border-bottom: 1px solid oklch(93% 0.035 355 / 0.16);
   text-decoration: none;
-  overflow: clip;
-}
-
-/* Hover: sakura sweeps across the row in the wind's direction. */
-.board-row::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--sakura-deep);
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 560ms var(--ease-out);
+  transition:
+    background-color var(--dur-quick) ease,
+    color var(--dur-quick) ease;
 }
 
 .board-title {
   font-size: var(--step-2);
 }
 
-/* A split-flap cell: a dark tile with a hairline across the middle. */
+/* The status sits on a darker tile. */
 .board-when {
   position: relative;
   grid-column: 1;
@@ -395,14 +295,6 @@
   letter-spacing: 0.08em;
   white-space: nowrap;
   color: var(--on-pine);
-}
-
-.board-when::after {
-  content: "";
-  position: absolute;
-  inset: 50% 0 auto;
-  height: 1px;
-  background: oklch(93% 0.035 355 / 0.22);
 }
 
 .board-row:not(.is-done) .board-when {
@@ -426,16 +318,12 @@
 
 @media (hover: hover) and (pointer: fine) {
   .board-row:hover {
+    background: var(--sakura-deep);
     color: var(--fg);
   }
 
   .board-row:hover .board-when {
     color: var(--on-pine);
-  }
-
-  .board-row:hover::before {
-    transform: scaleX(1);
-    transform-origin: left;
   }
 }
 
@@ -451,12 +339,18 @@
   }
 
   .board-row {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) auto;
     padding: var(--space-6) var(--space-7);
   }
 
   .board-title {
     font-size: var(--step-3);
+  }
+}
+
+/* Status beside the title only where both fit on one line. */
+@media (min-width: 1200px) {
+  .board-row {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) auto;
   }
 
   .board-when {
@@ -469,43 +363,13 @@
   }
 }
 
-/* 走進中央 · 巨字滑過: giant lines cross the campus plate at two speeds. ------------- */
+/* 走進中央: the campus plate, then its copy. -------------------------------------- */
 .campus {
   padding-block: var(--space-9);
-  overflow: clip;
-}
-
-.campus-stage {
-  position: relative;
-  display: grid;
-  /* One viewport-wide track: the max-content bands overflow it instead of widening it. */
-  grid-template-columns: minmax(0, 1fr);
-  justify-items: center;
-}
-
-.band {
-  width: max-content;
-  justify-self: start;
-  font-size: clamp(4rem, 1rem + 13vw, 15rem);
-  line-height: 1;
-  white-space: nowrap;
-}
-
-.band.is-a {
-  position: relative;
-  z-index: 1;
-  margin-bottom: -0.45em;
-  color: var(--fg);
-}
-
-.band.is-b {
-  margin-top: -0.4em;
-  color: transparent;
-  -webkit-text-stroke: 1.5px var(--accent);
 }
 
 .campus-plate {
-  width: min(100% - 2 * var(--gutter), 72rem);
+  max-width: 72rem;
 }
 
 .campus-copy {
@@ -535,7 +399,7 @@
   }
 }
 
-/* 合作夥伴 · 上下裂開 ---------------------------------------------------------------- */
+/* 合作夥伴 ------------------------------------------------------------------------- */
 .partners-home {
   padding-block: var(--space-9) 0;
 }

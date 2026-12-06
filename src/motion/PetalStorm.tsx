@@ -40,7 +40,7 @@ export function PetalStorm({ origin = [0.42, 0.62] }: { origin?: [number, number
           const css = getComputedStyle(document.documentElement);
           return ['--storm-1', '--storm-2', '--storm-3'].map((v) => css.getPropertyValue(v));
         };
-        let tones = readTones();
+        const tones = readTones();
         const shape = new Path2D(PETAL);
         const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
         let w = 0;
@@ -95,19 +95,11 @@ export function PetalStorm({ origin = [0.42, 0.62] }: { origin?: [number, number
         };
 
         let last = 0;
-        // Day and night use different petal tones: repaint when the scheme flips.
-        const scheme = matchMedia('(prefers-color-scheme: dark)');
-        const onScheme = () => {
-          tones = readTones();
-          draw(last);
-        };
-        scheme.addEventListener('change', onScheme);
-
         resize();
         petals = seed(!reduce);
         if (reduce) {
           draw(0);
-          return () => scheme.removeEventListener('change', onScheme);
+          return;
         }
 
         const wind = { x: 0.7, gust: 0 };
@@ -166,7 +158,6 @@ export function PetalStorm({ origin = [0.42, 0.62] }: { origin?: [number, number
 
         return () => {
           run(false);
-          scheme.removeEventListener('change', onScheme);
           observer.disconnect();
           box.parentElement?.removeEventListener('pointermove', onPointer);
         };
