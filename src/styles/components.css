@@ -74,53 +74,7 @@
   }
 }
 
-/* 空心字 titles (Ink.tsx): an outline with a fill layer on top. -------------------- */
-.ink {
-  display: inline-grid;
-}
-
-.ink > * {
-  grid-area: 1 / 1;
-}
-
-.ink-outline {
-  color: transparent;
-  -webkit-text-stroke: 1.5px currentColor;
-}
-
-.ink-fill {
-  color: currentColor;
-}
-
-/* 上下裂開 (SplitSwap.tsx): each word is two clipped halves stacked on one cell. */
-.swap {
-  display: inline-grid;
-}
-
-.swap-word,
-.swap-word > * {
-  grid-area: 1 / 1;
-}
-
-.swap-word {
-  display: grid;
-}
-
-.swap-top {
-  clip-path: inset(0 0 50% 0);
-}
-
-.swap-bottom {
-  clip-path: inset(50% 0 0 0);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .swap-word + .swap-word {
-    display: none;
-  }
-}
-
-/* Inner-page head: a sakura field with a poster-scale title and a cropped bloom. */
+/* Inner-page head: a sakura field with the title and its lede. */
 .page-head {
   position: relative;
   overflow: clip;
@@ -129,9 +83,6 @@
 }
 
 .page-head-grid {
-  /* Above the flowing columns. */
-  position: relative;
-  z-index: 1;
   display: grid;
   gap: var(--space-6);
 }
@@ -154,80 +105,18 @@
   line-height: 1.8;
 }
 
-/* 直書逆走: three outlined columns of the title, flowing up and down in turn. */
-.head-flow {
-  position: absolute;
-  inset: 0 var(--gutter) 0 auto;
-  display: flex;
-  gap: 0.35em;
-  overflow: clip;
-  font-size: clamp(3rem, 1.5rem + 5vw, 7rem);
-  line-height: 1;
-  color: transparent;
-  -webkit-text-stroke: 1px var(--line-strong);
-  pointer-events: none;
-}
-
-.head-flow-col {
-  writing-mode: vertical-rl;
-  white-space: nowrap;
-}
-
-.head-flow-col:nth-child(2) {
-  -webkit-text-stroke-color: var(--accent);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .head-flow-col {
-    animation: flow-up 60s linear infinite;
-  }
-
-  .head-flow-col:nth-child(even) {
-    animation-name: flow-down;
-    animation-duration: 75s;
-  }
-}
-
-@keyframes flow-up {
-  to {
-    transform: translateY(-50%);
-  }
-}
-
-@keyframes flow-down {
-  from {
-    transform: translateY(-50%);
-  }
-}
-
-/* Wide screens: title and lede share the left 7 columns; the flow owns the right. */
+/* Wide screens: title on the left, lede beside it on the baseline. */
 @media (min-width: 900px) {
-  /* Room for the flowing columns; a plain (dynamic) title has none and stays compact. */
-  .page-head:has(.head-flow) {
-    min-height: 34rem;
-    display: grid;
-    align-items: end;
-  }
-
   .page-head-grid {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  }
-
-  .page-head-grid > * {
-    grid-column: 1;
-  }
-}
-
-/* Phones: no room beside the text, so the flow stays a faint backdrop. */
-@media (max-width: 899px) {
-  .head-flow {
-    opacity: 0.18;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    align-items: end;
+    column-gap: var(--space-8);
   }
 }
 
 .page-body {
   display: grid;
-  /* One viewport-bound track: full-bleed bands overflow it instead of widening it. */
+  /* One viewport-bound track, so wide children overflow it instead of widening it. */
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-8);
   padding-top: var(--space-8);
@@ -509,24 +398,6 @@
   }
 }
 
-/* Petal fall (motion/PetalFall.tsx): behind the content, never over the header. */
-.petal-fall {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  overflow: clip;
-  pointer-events: none;
-  visibility: hidden;
-}
-
-.fall-petal {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: clamp(16px, 1.6vw, 24px);
-  opacity: 0.9;
-}
-
 /* A notice belongs to the content right after it. */
 .page-body > .notice {
   margin-bottom: calc(var(--space-5) - var(--space-8));
@@ -536,111 +407,4 @@
   .page-body > .notice {
     margin-bottom: calc(var(--space-6) - var(--space-10));
   }
-}
-
-/* Bands (Bands.tsx): 跑馬燈 / 斜線帶 / 封鎖膠帶. ------------------------------------- */
-.bands {
-  display: grid;
-  overflow: clip;
-  pointer-events: none;
-}
-
-.band-row {
-  display: flex;
-  width: max-content;
-  white-space: nowrap;
-  line-height: 1.15;
-}
-
-.band-row.is-outline {
-  color: transparent;
-  -webkit-text-stroke: 1.5px var(--accent);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .band-row {
-    animation: band-run var(--seconds) linear infinite;
-    animation-direction: var(--direction);
-  }
-}
-
-@keyframes band-run {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.bands.is-stack {
-  gap: var(--space-2);
-  margin-inline: calc(-1 * var(--gutter));
-  font-size: clamp(2.2rem, 1rem + 5vw, 6rem);
-}
-
-.bands.is-stack .band-row:nth-child(2) {
-  font-size: 0.55em;
-  color: var(--fg-soft);
-}
-
-/* Two bands tilted against each other: an X across the section. */
-.bands.is-cross,
-.bands.is-tape {
-  position: absolute;
-  inset: 0;
-  align-content: center;
-  font-size: clamp(1.6rem, 0.8rem + 3vw, 3.4rem);
-}
-
-.bands.is-cross .band-row,
-.bands.is-tape .band-row {
-  grid-area: 1 / 1;
-  margin-left: -10vw;
-  /* Rows are thousands of pixels wide: tilt them around the viewport's middle (the
-     row starts at -10vw), or the visible part swings out of the strip. */
-  transform-origin: 60vw 50%;
-}
-
-.bands.is-cross .band-row:first-child,
-.bands.is-tape .band-row:first-child {
-  rotate: -7deg;
-}
-
-.bands.is-cross .band-row:last-child,
-.bands.is-tape .band-row:last-child {
-  rotate: 6deg;
-}
-
-.bands.is-cross .band-row {
-  color: var(--sakura-deep);
-}
-
-.bands.is-tape .band-row {
-  padding-block: 0.15em;
-  background: var(--fg);
-  color: var(--sakura);
-}
-
-.bands.is-tape .band-row:last-child {
-  background: var(--accent);
-  color: var(--on-accent);
-}
-
-/* Ribbon (Ribbon.tsx): 緞帶. */
-.ribbon {
-  display: block;
-  width: 100%;
-  height: clamp(9rem, 5rem + 12vw, 17rem);
-  overflow: visible;
-}
-
-.ribbon-line {
-  fill: none;
-  stroke: var(--sakura-deep);
-  stroke-width: 54;
-  stroke-linecap: round;
-}
-
-.ribbon-text {
-  font-size: 34px;
-  fill: var(--fg);
-  dominant-baseline: middle;
 }

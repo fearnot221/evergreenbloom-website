@@ -1,6 +1,4 @@
 import { Link } from 'react-router-dom';
-import { Bands } from '../components/Bands';
-import { Ink } from '../components/Ink';
 import { ArrowUpRightIcon, CaretDownIcon } from '../components/icons';
 import { Page, useDocumentTitle } from '../components/page';
 import { display } from '../data/display-copy';
@@ -12,8 +10,8 @@ export default function AboutPage() {
   return (
     <Page title={display.pages.about} lede={story.intro} className="about">
       <section aria-labelledby="background-title">
-        <h2 className="display section-title" id="background-title" data-ink>
-          <Ink text={display.sections.background} />
+        <h2 className="display section-title" id="background-title">
+          {display.sections.background}
         </h2>
         <p className="section-lede">{story.story}</p>
 
@@ -21,7 +19,7 @@ export default function AboutPage() {
         <div className="meanings">
           {story.meanings.map((meaning) => (
             <article
-              className={`meaning reveal ${meaning.name === '松' ? 'is-pine' : 'is-sakura'}`}
+              className={`meaning ${meaning.name === '松' ? 'is-pine' : 'is-sakura'}`}
               key={meaning.name}
             >
               <p className="display meaning-figure" aria-hidden="true">
@@ -36,7 +34,7 @@ export default function AboutPage() {
         <h3 className="display sub-title">{display.sections.places}</h3>
         <ul className="places">
           {story.places.map((place) => (
-            <li key={place.id} className="place reveal">
+            <li key={place.id} className="place">
               <p className="place-name">
                 <span className="display">{place.name}</span>
                 <span className="note">{place.relation}</span>
@@ -47,7 +45,7 @@ export default function AboutPage() {
           ))}
         </ul>
 
-        <div className="sustain reveal">
+        <div className="sustain">
           <h3 className="display">{display.sections.sustain}</h3>
           <p>{story.sustainability.text}</p>
           <p className="note">{story.sustainability.note}</p>
@@ -55,12 +53,12 @@ export default function AboutPage() {
       </section>
 
       <section aria-labelledby="purpose-title">
-        <h2 className="display section-title" id="purpose-title" data-ink>
-          <Ink text={display.sections.purpose} />
+        <h2 className="display section-title" id="purpose-title">
+          {display.sections.purpose}
         </h2>
         <ol className="purposes">
           {story.purposes.map((purpose) => (
-            <li key={purpose.title} className="reveal">
+            <li key={purpose.title}>
               <h3 className="display">{purpose.title}</h3>
               <p>{purpose.text}</p>
             </li>
@@ -69,15 +67,11 @@ export default function AboutPage() {
       </section>
 
       <section aria-labelledby="history-title">
-        <h2 className="display section-title" id="history-title" data-ink>
-          <Ink text={display.sections.history} />
+        <h2 className="display section-title" id="history-title">
+          {display.sections.history}
         </h2>
-        {/* 斜線帶: the first edition's facts cross behind its record. */}
         <div className="history-stage">
-          <div className="history-bands">
-            <Bands bands={display.flows.history} variant="cross" />
-          </div>
-          <article className="edition-card reveal">
+          <article className="edition-card">
             <p className="num edition-year" aria-hidden="true">
               2026
             </p>
@@ -98,8 +92,8 @@ export default function AboutPage() {
       </section>
 
       <section aria-labelledby="current-title">
-        <h2 className="display section-title" id="current-title" data-ink>
-          <Ink text={display.sections.current} />
+        <h2 className="display section-title" id="current-title">
+          {display.sections.current}
         </h2>
         <p className="section-lede">{story.edition.text}</p>
         <ol className="timeline">

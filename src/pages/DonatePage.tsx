@@ -2,38 +2,16 @@ import { Link } from 'react-router-dom';
 import { HandHeartIcon } from '../components/icons';
 import { Page, useDocumentTitle } from '../components/page';
 import { display } from '../data/display-copy';
-import { gsap, MOTION, useGSAP } from '../motion/gsap';
 import '../styles/pages.css';
 
 export default function DonatePage() {
   useDocumentTitle(display.pages.donate);
-  useGSAP(() => {
-    const mm = gsap.matchMedia();
-    mm.add(MOTION, () => {
-      gsap.fromTo(
-        '.liquid',
-        { backgroundPositionY: '0%' },
-        {
-          backgroundPositionY: '62%',
-          duration: 2.6,
-          ease: 'power2.inOut',
-          scrollTrigger: { trigger: '.liquid', start: 'top 80%', once: true },
-        },
-      );
-    });
-    return () => mm.revert();
-  });
   return (
     <Page
       title={display.pages.donate}
       lede="松櫻祭由學生發起，靠許多人的支持長成。你的捐款會用在祭典的籌備與執行。"
       className="donate"
     >
-      {/* 液體填滿: the outlined word fills with sakura as it arrives. No figures: there
-          is no donation channel or goal yet. */}
-      <p className="display liquid" aria-hidden="true">
-        {display.flows.support}
-      </p>
       <section className="join" aria-labelledby="donate-title">
         <h2 id="donate-title">
           <HandHeartIcon size={24} aria-hidden="true" /> 捐款管道尚未開放

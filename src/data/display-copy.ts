@@ -12,30 +12,10 @@ export const display = {
     kind: '春日校園祭典',
     pineWords: '堅忍・毅力',
     sakuraWords: '延續・傳承・綻放',
-    swap: ['合作夥伴', '特約商店', '贊助單位'],
-    bands: ['走進中央・走進中央・走進中央・', '活動地圖・實景集章・活動地圖・實景集章・'],
   },
   closing: ['在中央，', '等一個春天。'],
-  footerRibbon: '松櫻祭・第二屆・國立中央大學・春日校園祭典・',
-  /** Running text for the FLOW sections of inner pages (Bands.tsx, Ribbon.tsx). */
-  flows: {
-    events: [
-      { text: '演出・市集・活動・特別企劃・', seconds: 38 },
-      { text: '第二屆松櫻祭・節目陸續公布・', seconds: 52, reverse: true, outline: true },
-    ],
-    history: [
-      { text: '首屆・賞櫻・松櫻市集・學生社團演出・', seconds: 40 },
-      { text: '2026.02.06 至 03.07・Open House Day・', seconds: 46, reverse: true },
-    ],
-    recruit: [
-      { text: '工人招募中・', seconds: 26 },
-      { text: '加入第二屆松櫻祭・', seconds: 32, reverse: true },
-    ],
-    partners: '成為合作夥伴・特約商店・贊助單位・',
-    partnersCall: '成為合作夥伴',
-    seals: { qr: '掃', quiz: '答', photo: '拍' },
-    support: '支持',
-  },
+  /** The 互動平台 seals: one character per way to collect a stamp. */
+  seals: { qr: '掃', quiz: '答', photo: '拍' },
   nav: {
     '/': '首頁',
     '/about': '關於我們',

@@ -13,7 +13,7 @@
 }
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
   --font-display: "Songying Display", "LXGW WenKai TC", "Kaiti TC", "BiauKai", serif;
   --font-body:
@@ -100,41 +100,4 @@
   --storm-3: oklch(68% 0.15 2);
   --blossom-petal: oklch(80% 0.1 357);
   --blossom-centre: oklch(24% 0.045 165);
-}
-
-/* 夜櫻 · night: sakura at dusk. The page stays pink (deep plum-rose), type turns pale. */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: oklch(23% 0.045 352);
-    --bg-2: oklch(28% 0.055 352);
-    --sakura: oklch(34% 0.075 354);
-    --sakura-deep: oklch(70% 0.12 357);
-    --fg: oklch(95% 0.025 355);
-    --fg-soft: oklch(83% 0.04 355);
-    --line: oklch(95% 0.025 355 / 0.16);
-    --line-strong: oklch(95% 0.025 355 / 0.5);
-    --accent: oklch(82% 0.11 357);
-    --accent-soft: oklch(68% 0.12 357);
-    --accent-wash: oklch(30% 0.06 354);
-    --on-accent: oklch(22% 0.045 352);
-    --pine: oklch(26% 0.04 165);
-    --pine-text: oklch(80% 0.07 160);
-    --on-pine: oklch(93% 0.035 355);
-    --focus: oklch(90% 0.09 357);
-    --glass: oklch(23% 0.045 352 / 0.94);
-    --scrim: oklch(12% 0.03 352 / 0.7);
-
-    --motif-petal: oklch(92% 0.04 357);
-    --motif-petal-deep: oklch(74% 0.12 357);
-    --motif-sparkle: oklch(84% 0.08 357);
-    --motif-sparkle-core: oklch(97% 0.02 357);
-
-    --plate-paper: oklch(28% 0.05 352);
-
-    --storm-1: oklch(52% 0.09 356);
-    --storm-2: oklch(70% 0.11 357);
-    --storm-3: oklch(86% 0.07 357);
-    --blossom-petal: oklch(78% 0.11 357);
-    --blossom-centre: oklch(95% 0.025 355);
-  }
 }

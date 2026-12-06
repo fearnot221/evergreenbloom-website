@@ -17,7 +17,7 @@ main:focus {
 
 /* Header ------------------------------------------------------------------------------
    A full-width bar. Open over the hero; after the first screen it takes the paper and a
-   hairline (.is-condensed, set by ShellMotion) and slides away while scrolling down. */
+   hairline (.is-condensed, set by ShellMotion). */
 .app-header {
   position: fixed;
   inset: 0 0 auto;
@@ -60,23 +60,15 @@ main:focus {
   text-decoration: none;
 }
 
-/* The emblem turns with scroll (ShellMotion) and blooms a little on hover. */
 .brand-emblem {
   display: grid;
   place-items: center;
   width: 2.5rem;
   aspect-ratio: 1;
-  transition: transform 520ms var(--ease-out);
 }
 
 .brand-emblem svg {
   width: 100%;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .brand:hover .brand-emblem {
-    transform: scale(1.12);
-  }
 }
 
 .brand-word {
@@ -334,15 +326,15 @@ main:focus {
 @media (prefers-reduced-motion: no-preference) {
   .menu {
     transition:
-      clip-path 760ms var(--ease-in-out),
-      overlay 760ms allow-discrete,
-      display 760ms allow-discrete;
+      clip-path 480ms var(--ease-in-out),
+      overlay 480ms allow-discrete,
+      display 480ms allow-discrete;
     clip-path: inset(0 0 0 0);
   }
 
   .menu:not([open]) {
     clip-path: inset(0 0 100% 0);
-    transition-duration: 520ms;
+    transition-duration: 320ms;
   }
 
   @starting-style {
@@ -412,18 +404,13 @@ main:focus {
 
 .menu-label {
   display: block;
-  /* Clip only vertically (the entrance mask); the hover nudge may run past the right. */
-  overflow-x: visible;
-  overflow-y: clip;
   font-size: min(clamp(2rem, 1.1rem + 3.6vw, 4.4rem), 6.2dvh);
   line-height: 1.25;
 }
 
 .menu-label > span {
   display: block;
-  transition:
-    transform 520ms var(--ease-out),
-    color var(--dur-quick) ease;
+  transition: color var(--dur-quick) ease;
 }
 
 .menu-arrow {
@@ -448,30 +435,13 @@ main:focus {
 
 @media (hover: hover) and (pointer: fine) {
   .menu-nav a:hover .menu-label > span {
-    transform: translateX(0.4em);
+    color: var(--accent);
   }
 
   .menu-nav a:hover .menu-arrow {
     opacity: 1;
     transform: none;
   }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .menu[open] .menu-label > span {
-    animation: menu-rise 900ms var(--ease-out) both;
-    animation-delay: calc(240ms + var(--i) * 45ms);
-  }
-}
-
-@keyframes menu-rise {
-  from {
-    transform: translateY(110%);
-  }
-}
-
-.menu-preview {
-  display: none;
 }
 
 .menu-foot {
@@ -494,46 +464,6 @@ main:focus {
   align-items: center;
   min-height: 44px;
   font-weight: 700;
-}
-
-@media (min-width: 1000px) {
-  .menu-inner {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-    column-gap: var(--space-9);
-  }
-
-  .menu-head,
-  .menu-foot {
-    grid-column: 1 / -1;
-  }
-
-  .menu-preview {
-    display: grid;
-    align-items: center;
-    justify-items: end;
-    overflow: clip;
-  }
-
-  /* The destination's first character, as an outline drifting in on the wind. */
-  .menu-glyph {
-    font-size: min(36vw, 70dvh);
-    line-height: 1;
-    color: transparent;
-    -webkit-text-stroke: 2px var(--fg);
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .menu-glyph {
-      animation: glyph-in 700ms var(--ease-out) both;
-    }
-  }
-}
-
-@keyframes glyph-in {
-  from {
-    opacity: 0;
-    transform: translateX(-6%);
-  }
 }
 
 /* Mobile tab bar ------------------------------------------------------------- */
@@ -602,7 +532,7 @@ body:has(.tab-bar) {
   }
 }
 
-/* Footer: a sakura field that closes on a viewport-wide wordmark. ------------------ */
+/* Footer: a sakura field with the closing line and the site index. --------------- */
 .app-footer {
   position: relative;
   margin-top: var(--space-10);
@@ -671,25 +601,10 @@ body:has(.tab-bar) {
   transform: rotate(180deg);
 }
 
-/* 緞帶: the closing band, full width, set larger than the inner-page ribbons. */
-.footer-ribbon {
-  margin-top: var(--space-9);
-  height: clamp(10rem, 4rem + 16vw, 22rem);
-}
-
-.footer-ribbon .ribbon-line {
-  stroke: var(--fg);
-  stroke-width: 64;
-}
-
-.footer-ribbon .ribbon-text {
-  font-size: 42px;
-  fill: var(--sakura);
-}
-
 .footer-legal {
   display: grid;
   gap: var(--space-1);
+  margin-top: var(--space-9);
   padding-block: var(--space-5) var(--space-6);
   border-top: 1px solid var(--line-strong);
 }

@@ -18,24 +18,28 @@ export default defineConfig(({ mode }) => {
     )
       throw new Error('VITE_GAME_URL must be an HTTPS origin, without a path or credentials');
   }
+  let out = 'dist';
   return {
     base: env.VITE_BASE_PATH || '/',
     plugins: [
       {
         name: 'pages-entry-files',
+        configResolved(config) {
+          out = path.resolve(config.root, config.build.outDir);
+        },
         closeBundle() {
-          const html = fs.readFileSync('dist/index.html');
+          const html = fs.readFileSync(path.join(out, 'index.html'));
           for (const route of sitePaths.filter((route) => route !== '/')) {
-            const dir = path.join('dist', route);
+            const dir = path.join(out, route);
             fs.mkdirSync(dir, { recursive: true });
             fs.writeFileSync(path.join(dir, 'index.html'), html);
           }
-          fs.mkdirSync('dist/demo', { recursive: true });
+          fs.mkdirSync(path.join(out, 'demo'), { recursive: true });
           for (const file of ['index.html', 'main.js', 'style.css']) {
-            fs.copyFileSync(path.join('demo', file), path.join('dist/demo', file));
+            fs.copyFileSync(path.join('demo', file), path.join(out, 'demo', file));
           }
-          fs.writeFileSync('dist/404.html', html);
-          fs.writeFileSync('dist/.nojekyll', '');
+          fs.writeFileSync(path.join(out, '404.html'), html);
+          fs.writeFileSync(path.join(out, '.nojekyll'), '');
         },
       },
     ],

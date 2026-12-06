@@ -172,8 +172,7 @@ button {
   margin-inline: auto;
 }
 
-/* Buttons: square-cornered. On fine pointers ink wipes in from the left (the wind's
-   direction) while the label rolls; press 0.97. */
+/* Buttons: square-cornered; hover turns them sakura-accent, press 0.97. */
 .button {
   position: relative;
   isolation: isolate;
@@ -192,18 +191,9 @@ button {
   text-decoration: none;
   transition:
     transform var(--dur-press) var(--ease-out),
-    color 420ms var(--ease-out);
-}
-
-.button::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--accent);
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 520ms var(--ease-out);
+    background-color var(--dur-quick) ease,
+    border-color var(--dur-quick) ease,
+    color var(--dur-quick) ease;
 }
 
 .button:active {
@@ -217,24 +207,18 @@ button {
   color: var(--fg);
 }
 
-.button-ghost::before,
-.button-quiet::before {
-  background: var(--fg);
-}
-
 @media (hover: hover) and (pointer: fine) {
   .button:hover {
+    border-color: var(--accent);
+    background: var(--accent);
     color: var(--on-accent);
   }
 
   .button-ghost:hover,
   .button-quiet:hover {
+    border-color: var(--fg);
+    background: var(--fg);
     color: var(--bg);
-  }
-
-  .button:hover::before {
-    transform: scaleX(1);
-    transform-origin: left;
   }
 }
 
@@ -246,32 +230,6 @@ button {
 
 .button svg {
   flex: none;
-}
-
-/* Text roll: the label and an accessible-hidden copy in a one-line mask. */
-.roll {
-  display: inline-grid;
-  overflow: clip;
-  line-height: 1.3;
-}
-
-.roll > span {
-  grid-area: 1 / 1;
-  transition: transform 520ms var(--ease-out);
-}
-
-.roll > .roll-copy {
-  transform: translateY(105%);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  :is(a, button):hover .roll > span {
-    transform: translateY(-105%);
-  }
-
-  :is(a, button):hover .roll > .roll-copy {
-    transform: none;
-  }
 }
 
 /* Text links: an ink underline that wipes away and back on hover. */
@@ -330,26 +288,4 @@ button {
   flex: none;
   margin-top: 0.3em;
   color: var(--accent);
-}
-
-/* Scroll reveal: CSS scroll-driven, no listeners. Visible when unsupported. */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .reveal {
-      animation: reveal-rise linear both;
-      animation-timeline: view();
-      animation-range: entry 5% entry 50%;
-    }
-  }
-}
-
-@keyframes reveal-rise {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
 }

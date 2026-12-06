@@ -1,6 +1,4 @@
 import { Link } from 'react-router-dom';
-import { Bands } from '../components/Bands';
-import { Ink } from '../components/Ink';
 import { ArrowUpRightIcon } from '../components/icons';
 import { Page, useDocumentTitle } from '../components/page';
 import { display } from '../data/display-copy';
@@ -17,20 +15,16 @@ export default function TeamPage() {
     >
       <ol className="roles">
         {snapshot.organizers.map((organizer) => (
-          <li key={organizer.id} className="role reveal">
+          <li key={organizer.id} className="role">
             <h2>{organizer.role}</h2>
             <p>{organizer.description}</p>
             <p className="note">姓名／組織：{organizer.name ?? '待確認'}</p>
           </li>
         ))}
       </ol>
-      {/* 封鎖膠帶: the recruitment call crosses the page like tape. */}
-      <div className="tape-stage" aria-hidden="true">
-        <Bands bands={display.flows.recruit} variant="tape" />
-      </div>
-      <section className="join reveal" aria-labelledby="join-title">
-        <h2 className="display section-title" id="join-title" data-ink>
-          <Ink text={display.sections.join} />
+      <section className="join" aria-labelledby="join-title">
+        <h2 className="display section-title" id="join-title">
+          {display.sections.join}
         </h2>
         <p>第二屆已公告「工人招募」。組別、名額與報名方式請以官方社群公告為準。</p>
         <Link className="button" to="/news/crew-recruitment">
@@ -39,8 +33,8 @@ export default function TeamPage() {
         </Link>
       </section>
       <section aria-labelledby="partners-title">
-        <h2 className="display section-title" id="partners-title" data-ink>
-          <Ink text={display.sections.partners} />
+        <h2 className="display section-title" id="partners-title">
+          {display.sections.partners}
         </h2>
         <Link className="text-link" to="/partners">
           合作單位

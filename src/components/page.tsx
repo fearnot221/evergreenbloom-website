@@ -10,7 +10,6 @@ import {
 } from '../data/festival';
 import type { Event } from '../data/model';
 import { poster } from '../data/poster-copy';
-import { Ink } from './Ink';
 import { ArrowUpRightIcon, InfoIcon, MapTrifoldIcon } from './icons';
 import { Blossom } from './motifs';
 
@@ -22,10 +21,8 @@ export function useDocumentTitle(title: string) {
 
 /**
  * Inner-page layout: a sakura header band with the title and lede, then the content.
- * Behind the lede, three outlined columns of the title flow in opposite directions
- * (直書逆走, ui.fearnot.tw 10). `title` must come from display-copy so the display
- * subset covers it; dynamic titles (events, announcements) use the body face via
- * `plainTitle` and get no columns.
+ * `title` must come from display-copy so the display subset covers it; dynamic titles
+ * (events, announcements) use the body face via `plainTitle`.
  */
 export function Page({
   title,
@@ -45,21 +42,10 @@ export function Page({
       <header className="page-head">
         <div className="wrap page-head-grid">
           <h1 className={title ? 'display page-title' : 'page-title is-plain'}>
-            {title ? <Ink text={title} /> : plainTitle}
+            {title ?? plainTitle}
           </h1>
           {lede && <p className="page-lede">{lede}</p>}
         </div>
-        {title && (
-          <div className="display head-flow" aria-hidden="true">
-            {[0, 1, 2].map((column) => (
-              <p className="head-flow-col" key={column}>
-                {/* Two identical halves make the -50% loop seamless. */}
-                <span>{`${title}・`.repeat(6)}</span>
-                <span>{`${title}・`.repeat(6)}</span>
-              </p>
-            ))}
-          </div>
-        )}
       </header>
       <div className="wrap page-body">{children}</div>
     </main>

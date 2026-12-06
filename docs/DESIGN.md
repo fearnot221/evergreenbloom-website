@@ -2,6 +2,14 @@
 
 ## Current visual language · v6 「櫻吹雪 · 一陣風」 (adopted 2026-10-17)
 
+**Restraint pass (2026-12-02).** At the user's request ("de AI slop", fewer elements and
+effects) v6 keeps its palette, type and the hero storm but drops the catalogue showcase:
+outline-and-fill titles, the falling-petal layer, marquee and tilted bands, the
+inner-page title columns, the footer ribbon, the menu's outline glyph, the 404 echoes,
+the 捐款 liquid word, the partners split-invert and splitting headings, the news ticker,
+the label roll and scroll reveals. 松 and 櫻 on the home page are one two-column
+section. The rules below describe what remains.
+
 **Why v6.** The user judged v5 still ordinary and set Awwwards Site-of-the-Day as the
 target, banning templates, card stacks, heavy rounding, gratuitous gradients, emoji,
 one animation everywhere, centred everything and placeholder images; text motion should
@@ -12,32 +20,27 @@ through the campus. Everything that moves travels with that wind, left to right.
 
 | Area | Decision | Source |
 | --- | --- | --- |
-| Colour | Unchanged from v5: blush paper, sakura field, pine ink, one hot rose; night stays plum-pink. No gradients (the only `linear-gradient` is a one-colour highlighter band) | `tokens.css` |
-| Type | LXGW WenKai TC at poster scale; titles are outline + fill (`Ink.tsx`); phrases atomic (`Phrases.tsx`); vertical CJK for 松 and the hero edge | `components/`, `base.css` |
-| Images | No placeholders. Hero: a live canvas petal storm (`motion/PetalStorm.tsx`) with near petals in front of the wordmark. 松 and 櫻: the glyphs are the pictures, filled with drawn textures (`public/art/cones.svg`, `petals.svg`, from `scripts/art/build-textures.mjs`). Campus: the real OpenStreetMap drawing. Menu: the destination's first character as an outline | as listed |
-| Shape | Square corners everywhere; only petals and the 松櫻 emblem are round. Header is a full-width bar with a hairline; tab bar a square bottom bar with a rose rule on the current tab; buttons square with an ink/rose wipe from the left | `base.css`, `shell.css` |
+| Colour | Unchanged from v5: blush paper, sakura field, pine ink, one hot rose; light only (dark mode removed 2026-12-02). No gradients (the only `linear-gradient` is a one-colour highlighter band) | `tokens.css` |
+| Type | LXGW WenKai TC at poster scale, solid ink; phrases atomic (`Phrases.tsx`) | `components/`, `base.css` |
+| Images | No placeholders. Hero: a live canvas petal storm (`motion/PetalStorm.tsx`) inside a pine window, near petals in front of the blossom. 松 and 櫻: the glyphs are the pictures, filled with drawn textures (`public/art/cones.svg`, `petals.svg`, from `scripts/art/build-textures.mjs`). Campus: the real OpenStreetMap drawing | as listed |
+| Shape | Square corners everywhere; only petals and the 松櫻 emblem are round. Header is a full-width bar with a hairline; tab bar a square bottom bar with a rose rule on the current tab; buttons square, turning rose (or ink, for ghost buttons) on hover | `base.css`, `shell.css` |
 | Mark | Flat five-petal blossom (`Blossom` in `motifs.tsx`), no gradients | `motifs.tsx` |
 
-**Home:** hero (storm, ink-filled wordmark, actions offset right, facts ledger) ·
-小副標 slogan (two centred lines at slogan size, the story paragraph beneath) · 松 (pine-cone glyph, three vertical
-columns) · 櫻 (petal window glyph) · 即時導向 (pine departure board) · 走進中央 (giant
-bands across the campus plate) · 合作夥伴 (splitting heading) · footer (stamped wordmark).
+**Home:** hero (left: school line, wordmark at headline size, status lede, actions; right: a
+pine window where petals burst from the blossom; facts ledger beneath; the poster-scale
+wordmark was dropped on 2026-12-02 as too heavy) · 小副標 slogan (two
+centred lines, the story paragraph beneath) · 松與櫻 (two columns, each a textured glyph,
+its words, title and text) · 即時導向 (pine board; status beside the title from 1200px) ·
+走進中央 (campus plate and copy) · 合作夥伴 (static heading) · footer.
 
-**Inner pages (2026-10-17).** Every page head is a sakura field with the title and lede on
-the left and the title's own outlined columns flowing on the right (直書逆走); section
-titles are outline-and-fill ink titles. Pages carry one FLOW element each where it means
-something: categories (活動介紹), first-edition facts (關於我們 history), recruitment
-tape (團隊成員), the partner ribbon (合作單位); 活動期程 shares the home board's
-split-flap times. About's 松 / 櫻 are unboxed textured glyphs (pine cones, petals).
-Grids that hold full-bleed bands use `minmax(0, 1fr)` tracks so the bands cannot widen
-the page.
+**Inner pages.** Every page head is a sakura field: title on the left, lede beside it on
+wide screens. Section titles are solid display type. About's 松 / 櫻 are unboxed textured
+glyphs (pine cones, petals).
 
-**Footer.** The closing wordmark is a full-width ink ribbon (緞帶) carrying the festival's
-name along a wave.
+**Footer.** The closing line 「在中央，等一個春天。」, the site index and the legal notes.
 
-**Per-page signatures.** 合作單位: a split-invert call 「成為合作夥伴」; 互動平台: seals for
-the three ways to collect; 捐款: an outlined 「支持」 filling with sakura; 最新消息: a 快訊
-ticker; 來訪須知: highlighted cautions; 404: an echoing 「迷路了嗎」. Phone spacing between
+**Per-page signatures.** 互動平台: seals for the three ways to collect; 來訪須知:
+highlighted cautions. Phone spacing between
 inner-page sections is 4rem (9rem from 900px). The page-head pill uses a 94% opaque glass
 so large titles do not smear behind it.
 

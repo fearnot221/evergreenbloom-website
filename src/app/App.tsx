@@ -17,16 +17,14 @@ import {
   WifiSlashIcon,
 } from '../components/icons';
 import { Blossom } from '../components/motifs';
-import { Ribbon } from '../components/Ribbon';
-import { Roll } from '../components/Roll';
 import { display } from '../data/display-copy';
 import { story } from '../data/festival';
 import { poster } from '../data/poster-copy';
-import { type NavItem, primaryNav, quickNav, secondaryNav } from './nav';
+import { primaryNav, quickNav, secondaryNav } from './nav';
 import { useOnline } from './use-online';
 import { useRouteFocus } from './use-route-focus';
 
-// Header condensing, the scroll-turned emblem and the footer reveal (GSAP), after paint.
+// Header condensing on scroll (GSAP), after paint.
 const ShellMotion = lazy(() => import('../motion/ShellMotion'));
 
 const tabs = [
@@ -42,7 +40,6 @@ export default function App() {
   const online = useOnline();
   const [menu, setMenu] = useState(false);
   const [english, setEnglish] = useState(false);
-  const [preview, setPreview] = useState<NavItem['to']>('/about');
   const [motion, setMotion] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLButtonElement | null>(null);
@@ -65,12 +62,8 @@ export default function App() {
 
   const openMenu = (event: React.MouseEvent<HTMLButtonElement>) => {
     opener.current = event.currentTarget;
-    // The preview starts on the page you are on.
-    const here = primaryNav.find((item) => item.to === location.pathname);
-    if (here) setPreview(here.to);
     setMenu(true);
   };
-  const previewLabel = primaryNav.find((item) => item.to === preview)?.label ?? '';
   const navigateFromMenu = (event: React.MouseEvent<HTMLAnchorElement>) => {
     if (
       event.defaultPrevented ||
@@ -198,13 +191,11 @@ export default function App() {
           <nav className="footer-nav" aria-label="頁尾導覽">
             {[...primaryNav, ...secondaryNav].map((item) => (
               <Link key={item.to} to={item.to}>
-                <Roll>{item.label}</Roll>
+                {item.label}
               </Link>
             ))}
           </nav>
         </div>
-        {/* 緞帶: the closing band runs the width of the page. */}
-        <Ribbon text={display.footerRibbon} className="footer-ribbon" />
         <div className="wrap footer-legal">
           <p className="note">
             {poster.school} {poster.edition} 松櫻祭 ·
@@ -258,16 +249,8 @@ export default function App() {
             </button>
           </div>
           <nav className="menu-nav" aria-label="全部頁面">
-            {primaryNav.map((item, index) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.to === '/'}
-                style={{ '--i': index } as React.CSSProperties}
-                onPointerEnter={() => setPreview(item.to)}
-                onFocus={() => setPreview(item.to)}
-                onClick={navigateFromMenu}
-              >
+            {primaryNav.map((item) => (
+              <NavLink key={item.to} to={item.to} end={item.to === '/'} onClick={navigateFromMenu}>
                 <span className="display menu-label">
                   <span>{item.label}</span>
                 </span>
@@ -275,12 +258,6 @@ export default function App() {
               </NavLink>
             ))}
           </nav>
-          {/* The hovered or focused destination's first character, as an outline. */}
-          <div className="menu-preview" aria-hidden="true">
-            <span className="display menu-glyph" key={preview}>
-              {previewLabel.slice(0, 1)}
-            </span>
-          </div>
           <div className="menu-foot">
             <nav className="menu-secondary" aria-label="其他頁面">
               {secondaryNav.map((item) => (
